@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f19" />
+    <meta
+      name="description"
+      content="Firma tus documentos PDF de forma local y segura. Elimina el fondo de tu firma manuscrita, colócala y descarga el PDF firmado sin subir archivos a ningún servidor."
+    />
+    <title>SignaPDF · Firma tus documentos en tu navegador</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M7 21c3-8 5.5-9.5 7-8.5 2 1.4-1.5 8 1.5 8 2.7 0 4.2-6 6.5-5 1.7.8 1 5 3 5' fill='none' stroke='%2360a5fa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+      <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 2v6h6" />
+        <path d="M8 13h8M8 17h5" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m17 8-5-5-5 5M12 3v12" />
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </symbol>
+      <symbol id="i-signature" viewBox="0 0 24 24">
+        <path d="M3 17.5c2.2-5.8 4.1-9 5.4-8.4 1.5.7-1.4 8.4 1.1 8.4 2.2 0 3.6-5.2 5.4-4.7 1.5.4.8 4.6 2.6 4.6 1.2 0 2.2-1.1 3.5-3.4" />
+        <path d="M3 21h18" stroke-dasharray="2 3" />
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <path d="M3 7v6h6" />
+        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6.7 3L3 13" />
+      </symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24">
+        <path d="M21 7v6h-6" />
+        <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3L21 13" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6" />
+      </symbol>
+      <symbol id="i-rotate-left" viewBox="0 0 24 24">
+        <path d="M3 2v6h6" />
+        <path d="M3.5 15a9 9 0 1 0 2.1-9.4L3 8" />
+      </symbol>
+      <symbol id="i-rotate-right" viewBox="0 0 24 24">
+        <path d="M21 2v6h-6" />
+        <path d="M20.5 15a9 9 0 1 1-2.1-9.4L21 8" />
+      </symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.35-4.35M8 11h6M11 8v6" />
+      </symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.35-4.35M8 11h6" />
+      </symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8.5 12 2.4 2.4 4.6-5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5M12 15V3" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.2 12.1C4.1 7.9 7.7 5.5 12 5.5s7.9 2.4 9.8 6.6c-1.9 4.2-5.5 6.6-9.8 6.6s-7.9-2.4-9.8-6.6Z" />
+        <circle cx="12" cy="12" r="2.6" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10.5" width="16" height="11" rx="2.5" />
+        <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.9L12 18l-1.8-5.3-5.7-1.9L10.2 9Z" />
+        <path d="M19 3v3M20.5 4.5h-3M5 17v3M6.5 18.5h-3" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3" />
+        <circle cx="15" cy="6" r="2" />
+        <circle cx="9" cy="12" r="2" />
+        <circle cx="15" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7.5v5.5M12 16.5h.01" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5.5M12 7.6h.01" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 5v5h-5M4 19v-5h5" />
+        <path d="M6.1 9a7 7 0 0 1 11.4-2.4L20 10M4 14l2.5 3.4A7 7 0 0 0 17.9 15" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2.5" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="m21 15-5-5L5 21" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z" />
+        <path d="m8.5 11.8 2.4 2.4 4.6-5" />
+      </symbol>
+      <symbol id="i-move" viewBox="0 0 24 24">
+        <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
+      </symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="i-loading" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-6.2-8.56" />
+      </symbol>
+    </svg>
+
+    <div id="app" class="app">
+      <header class="topbar">
+        <button class="brand" id="brandHome" type="button" aria-label="Inicio de SignaPDF">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 17.5c2-5 3.7-7.7 4.8-7.2 1.3.6-1 7.2 1 7.2 2 0 3.2-4.5 4.8-4 1.3.4.7 4 2.3 4 1 0 1.9-1 3.1-3" />
+              <path d="M5 21h14" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Signa<span>PDF</span></strong>
+            <small>Firma manuscrita en tu navegador</small>
+          </span>
+        </button>
+
+        <div class="doc-meta" id="docMeta" hidden>
+          <span class="doc-meta-icon"><svg><use href="#i-file"></use></svg></span>
+          <span class="doc-meta-text">
+            <strong id="docName">documento.pdf</strong>
+            <span id="docPagesLabel">1 página</span>
+          </span>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="privacy-pill"><svg><use href="#i-lock"></use></svg> 100% local</span>
+          <div class="topbar-divider"></div>
+          <button class="icon-btn" id="undoBtn" type="button" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+            <svg><use href="#i-undo"></use></svg>
+          </button>
+          <button class="icon-btn" id="redoBtn" type="button" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer" disabled>
+            <svg><use href="#i-redo"></use></svg>
+          </button>
+          <button class="btn btn-primary" id="previewBtn" type="button" disabled>
+            <svg><use href="#i-eye"></use></svg>
+            <span>Confirmar y firmar</span>
+          </button>
+          <button class="icon-btn drawer-btn" id="drawerBtn" type="button" aria-label="Abrir herramientas">
+            <svg><use href="#i-menu"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+        <aside class="sidebar" id="sidebar" aria-label="Herramientas de firma">
+          <div class="sidebar-head">
+            <span>Herramientas</span>
+            <button class="icon-btn icon-btn-sm drawer-btn" id="closeDrawerBtn" type="button" aria-label="Cerrar herramientas">
+              <svg><use href="#i-x"></use></svg>
+            </button>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="step-badge">1</span>
+              <h2>Documento PDF</h2>
+            </div>
+
+            <div class="dropzone dropzone-pdf" id="pdfDrop" tabindex="0" role="button" aria-label="Subir documento PDF">
+              <span class="dropzone-icon"><svg><use href="#i-upload"></use></svg></span>
+              <strong>Arrastra tu PDF aquí</strong>
+              <span>o selecciona un archivo</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="pdfPickBtn">Elegir PDF</button>
+              <small>Hasta 100 MB · se procesa en tu equipo</small>
+            </div>
+
+            <div class="file-card" id="pdfInfo" hidden>
+              <span class="file-icon"><svg><use href="#i-file"></use></svg></span>
+              <span class="file-details">
+                <strong id="pdfName">documento.pdf</strong>
+                <span id="pdfMeta">1 página · 1.2 MB</span>
+              </span>
+              <span class="file-actions">
+                <button class="icon-btn icon-btn-sm" id="pdfChangeBtn" type="button" title="Cambiar documento" aria-label="Cambiar documento">
+                  <svg><use href="#i-refresh"></use></svg>
+                </button>
+                <button class="icon-btn icon-btn-sm" id="pdfResetBtn" type="button" title="Reiniciar proceso" aria-label="Reiniciar proceso">
+                  <svg><use href="#i-x"></use></svg>
+                </button>
+              </span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <span class="step-badge">2</span>
+              <h2>Tu firma</h2>
+            </div>
+
+            <div class="dropzone dropzone-signature" id="sigDrop" tabindex="0" role="button" aria-label="Subir imagen de firma">
+              <span class="dropzone-icon"><svg><use href="#i-image"></use></svg></span>
+              <strong>Sube tu firma manuscrita</strong>
+              <span>PNG, JPG o JPEG · preferible fondo blanco</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="sigPickBtn">Elegir imagen</button>
+            </div>
+
+            <div class="signature-card" id="sigCard" hidden>
+              <div class="signature-preview checker">
+                <img id="sigPreviewImg" alt="Vista previa de la firma sin fondo" />
+                <span class="signature-ready"><svg><use href="#i-check"></use></svg> Fondo eliminado</span>
+              </div>
+              <div class="signature-meta">
+                <span id="sigMeta">PNG transparente</span>
+                <button class="btn btn-ghost btn-xs" id="sigAdjustToggle" type="button">
+                  <svg><use href="#i-sliders"></use></svg> Ajustar
+                </button>
+              </div>
+              <div class="signature-adjust" id="sigAdjust" hidden>
+                <div class="control-label">
+                  <span>Sensibilidad de trazos</span>
+                  <output id="sensValue">55%</output>
+                </div>
+                <input type="range" class="range" id="sensRange" min="0" max="100" value="55" aria-label="Sensibilidad de extracción de la firma" />
+                <p class="hint">Súbela si falta tinta, bájala si aparece fondo.</p>
+              </div>
+              <div class="signature-actions">
+                <button class="btn btn-secondary btn-block" id="addSigBtn" type="button">
+                  <svg><use href="#i-plus"></use></svg>
+                  <span id="addSigLabel">Colocar firma</span>
+                </button>
+                <button class="btn btn-ghost btn-sm btn-block" id="sigReplaceBtn" type="button">
+                  <svg><use href="#i-refresh"></use></svg> Cambiar imagen
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="selectedPanel" hidden>
+            <div class="panel-head">
+              <span class="step-badge">3</span>
+              <h2>Firma seleccionada</h2>
+            </div>
+            <div class="selected-meta">
+              <span class="page-chip" id="sigPageLabel">Página 1</span>
+              <span class="muted" id="sigCountLabel">1 firma</span>
+            </div>
+            <div class="control-label">
+              <span>Tamaño</span>
+              <output id="sizeValue">26%</output>
+            </div>
+            <input type="range" class="range" id="sizeRange" min="6" max="100" value="26" aria-label="Tamaño de la firma" />
+            <div class="control-label">
+              <span>Orientación</span>
+              <output id="angleValue">0°</output>
+            </div>
+            <div class="angle-actions">
+              <button class="btn btn-ghost btn-sm" id="rotateLeftBtn" type="button" title="Girar 90 grados a la izquierda">
+                <svg><use href="#i-rotate-left"></use></svg> −90°
+              </button>
+              <button class="btn btn-ghost btn-sm" id="rotateRightBtn" type="button" title="Girar 90 grados a la derecha">
+                <svg><use href="#i-rotate-right"></use></svg> +90°
+              </button>
+              <button class="btn btn-ghost btn-sm" id="resetRotationBtn" type="button" title="Restablecer orientación">0°</button>
+            </div>
+            <button class="btn btn-danger-ghost btn-block" id="deleteSigBtn" type="button">
+              <svg><use href="#i-trash"></use></svg> Eliminar esta firma
+            </button>
+          </section>
+
+          <section class="panel panel-tools">
+            <div class="panel-head">
+              <span class="panel-head-icon"><svg><use href="#i-sliders"></use></svg></span>
+              <h2>Herramientas</h2>
+            </div>
+            <div class="tool-actions">
+              <button class="btn btn-ghost btn-sm" id="toolUndoBtn" type="button" disabled>
+                <svg><use href="#i-undo"></use></svg> Deshacer
+              </button>
+              <button class="btn btn-ghost btn-sm" id="toolRedoBtn" type="button" disabled>
+                <svg><use href="#i-redo"></use></svg> Rehacer
+              </button>
+              <button class="btn btn-danger-ghost btn-sm tool-clear" id="clearAllBtn" type="button" disabled>
+                <svg><use href="#i-trash"></use></svg> Eliminar todas
+              </button>
+              <button class="btn btn-ghost btn-sm tool-restart" id="restartBtn" type="button">
+                <svg><use href="#i-refresh"></use></svg> Reiniciar proceso
+              </button>
+            </div>
+            <div class="privacy-note">
+              <svg><use href="#i-shield"></use></svg>
+              <p><strong>Privacidad total.</strong> Tus documentos y firmas nunca salen de este dispositivo.</p>
+            </div>
+          </section>
+        </aside>
+
+        <main class="viewer" id="viewer">
+          <div class="viewer-toolbar" id="toolbar" hidden>
+            <div class="toolbar-group page-nav" aria-label="Navegación de páginas">
+              <button class="icon-btn icon-btn-sm" id="pagePrevBtn" type="button" aria-label="Página anterior">
+                <svg><use href="#i-chevron-left"></use></svg>
+              </button>
+              <label class="page-field">
+                <span class="sr-only">Página actual</span>
+                <input id="pageInput" type="number" min="1" value="1" />
+                <span>/ <span id="pageTotal">1</span></span>
+              </label>
+              <button class="icon-btn icon-btn-sm" id="pageNextBtn" type="button" aria-label="Página siguiente">
+                <svg><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+            <div class="toolbar-status" id="toolbarStatus">
+              <span class="status-dot"></span>
+              <span id="statusText">Documento listo</span>
+            </div>
+            <div class="toolbar-group zoom-nav" aria-label="Zoom del documento">
+              <button class="icon-btn icon-btn-sm" id="zoomOutBtn" type="button" aria-label="Reducir zoom">
+                <svg><use href="#i-zoom-out"></use></svg>
+              </button>
+              <button class="zoom-value" id="zoomValueBtn" type="button" title="Ajustar al ancho">100%</button>
+              <button class="icon-btn icon-btn-sm" id="zoomInBtn" type="button" aria-label="Aumentar zoom">
+                <svg><use href="#i-zoom-in"></use></svg>
+              </button>
+              <button class="icon-btn icon-btn-sm" id="fitBtn" type="button" title="Ajustar al ancho" aria-label="Ajustar al ancho">
+                <svg><use href="#i-fit"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-scroll" id="docScroll">
+            <div class="empty-state" id="emptyState">
+              <div class="hero-glow hero-glow-a"></div>
+              <div class="hero-glow hero-glow-b"></div>
+              <div class="hero">
+                <div class="hero-copy">
+                  <span class="eyebrow"><svg><use href="#i-sparkles"></use></svg> Firma local, sin subir archivos</span>
+                  <h1>Firma tus PDF con la <span>elegancia</span> de una rúbrica real.</h1>
+                  <p>
+                    Sube tu documento, limpia tu firma manuscrita automáticamente y colócala donde quieras.
+                    Todo ocurre dentro de tu navegador.
+                  </p>
+                  <ul class="hero-points">
+                    <li><svg><use href="#i-check-circle"></use></svg> Fondo eliminado automáticamente</li>
+                    <li><svg><use href="#i-check-circle"></use></svg> Vista previa antes de confirmar</li>
+                    <li><svg><use href="#i-check-circle"></use></svg> El PDF original no se modifica</li>
+                  </ul>
+                  <div class="hero-flow">
+                    <span><b>01</b> Sube tu PDF</span>
+                    <i></i>
+                    <span><b>02</b> Coloca tu firma</span>
+                    <i></i>
+                    <span><b>03</b> Descarga firmado</span>
+                  </div>
+                </div>
+                <div class="hero-drop-wrap">
+                  <div class="hero-drop dropzone" id="emptyDrop" tabindex="0" role="button" aria-label="Subir documento PDF">
+                    <span class="hero-file-stack">
+                      <span class="hero-file-sheet"></span>
+                      <span class="hero-file-sheet"></span>
+                      <span class="hero-file-main">
+                        <svg><use href="#i-file"></use></svg>
+                        <span class="hero-signature-swoosh">✒</span>
+                      </span>
+                    </span>
+                    <strong>Arrastra tu PDF aquí</strong>
+                    <span class="muted">o haz clic para seleccionarlo</span>
+                    <button class="btn btn-primary" type="button" id="emptyPickBtn">
+                      <svg><use href="#i-upload"></use></svg> Elegir documento
+                    </button>
+                    <small><svg><use href="#i-lock"></use></svg> PDF de hasta 100 MB · 100% privado</small>
+                  </div>
+                  <div class="trust-row">
+                    <span><svg><use href="#i-shield"></use></svg> Procesado en tu dispositivo</span>
+                    <span><svg><use href="#i-pen"></use></svg> Calidad original</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pages" id="pages" hidden></div>
+          </div>
+
+          <div class="hint-bar" id="hintBar" hidden>
+            <span><svg><use href="#i-move"></use></svg> Arrastra para mover</span>
+            <span><svg><use href="#i-maximize"></use></svg> Esquinas para redimensionar</span>
+            <span><svg><use href="#i-rotate-right"></use></svg> Círculo superior para girar</span>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+    <input type="file" id="sigInput" accept="image/png,image/jpeg,image/jpg,.png,.jpg,.jpeg" hidden />
+
+    <dialog class="modal preview-modal" id="previewDialog" aria-labelledby="previewTitle">
+      <div class="modal-shell">
+        <header class="modal-head">
+          <div class="modal-heading">
+            <span class="modal-icon"><svg><use href="#i-eye"></use></svg></span>
+            <div>
+              <h2 id="previewTitle">Vista previa del documento firmado</h2>
+              <p>Revisa que cada firma esté en su lugar antes de descargar.</p>
+            </div>
+          </div>
+          <button class="icon-btn" id="closePreviewBtn" type="button" aria-label="Cerrar vista previa">
+            <svg><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="modal-body preview-body">
+          <div class="preview-loading" id="previewLoading">
+            <span class="spinner"></span>
+            <p>Generando la vista previa…</p>
+            <small>Aplicando tus firmas sin modificar el original.</small>
+          </div>
+          <div class="preview-error" id="previewError" hidden>
+            <span class="state-icon error"><svg><use href="#i-alert"></use></svg></span>
+            <h3>No pudimos generar la vista previa</h3>
+            <p id="previewErrorText">Intenta nuevamente.</p>
+            <button class="btn btn-ghost" id="retryPreviewBtn" type="button">
+              <svg><use href="#i-refresh"></use></svg> Reintentar
+            </button>
+          </div>
+          <div class="preview-pages" id="previewPages" hidden></div>
+        </div>
+        <footer class="modal-foot">
+          <div class="preview-summary">
+            <svg><use href="#i-shield"></use></svg>
+            <span id="previewSummary">Documento listo para firmar</span>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="cancelPreviewBtn" type="button">Volver al editor</button>
+            <button class="btn btn-primary" id="downloadBtn" type="button" disabled>
+              <svg><use href="#i-download"></use></svg> Descargar PDF firmado
+            </button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="modal confirm-modal" id="confirmDialog" aria-labelledby="confirmTitle">
+      <div class="confirm-shell">
+        <span class="state-icon warning" id="confirmIcon"><svg><use href="#i-alert"></use></svg></span>
+        <h2 id="confirmTitle">¿Estás seguro?</h2>
+        <p id="confirmMessage">Esta acción no se puede deshacer.</p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="confirmCancelBtn" type="button">Cancelar</button>
+          <button class="btn btn-danger" id="confirmOkBtn" type="button">Confirmar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="loading-overlay" id="appLoading" hidden>
+      <div class="loading-card">
+        <span class="spinner spinner-lg"></span>
+        <strong id="appLoadingText">Preparando documento…</strong>
+        <small>Procesando de forma local y segura</small>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
